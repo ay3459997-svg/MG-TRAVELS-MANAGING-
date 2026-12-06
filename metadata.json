@@ -1,0 +1,6 @@
+{
+  "name": "FleetPro Car Booking & Management System",
+  "description": "Professional Interactive Car Booking Management System for Android & Windows with complete CRUD, analytics, WhatsApp integration, accounting, Google Auth/Drive/Gmail/Maps.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

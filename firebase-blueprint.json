@@ -1,0 +1,158 @@
+{
+  "entities": {
+    "UserWorkspace": {
+      "title": "UserWorkspace",
+      "description": "Root workspace document for a fleet operator",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 200 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "seeded": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "createdAt", "updatedAt"]
+    },
+    "BusinessSettings": {
+      "title": "BusinessSettings",
+      "description": "Fleet business configuration and branding",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "businessName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "businessLogo": { "type": "string", "maxLength": 500 },
+        "businessAddress": { "type": "string", "maxLength": 300 },
+        "phoneNumber": { "type": "string", "maxLength": 32 },
+        "currency": { "type": "string", "maxLength": 8 },
+        "dateFormat": { "type": "string", "maxLength": 24 },
+        "gstNumber": { "type": "string", "maxLength": 32 },
+        "receiptFooter": { "type": "string", "maxLength": 300 },
+        "theme": { "type": "string", "enum": ["light", "dark", "system"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "businessName", "currency", "theme", "createdAt", "updatedAt"]
+    },
+    "Vehicle": {
+      "title": "Vehicle",
+      "description": "Fleet car details and compliance expiry dates",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "vehicleName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "registrationNumber": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "model": { "type": "string", "maxLength": 80 },
+        "category": { "type": "string", "enum": ["SUV", "Sedan", "Hatchback", "Luxury", "Tempo Traveller"] },
+        "vehicleImage": { "type": "string", "maxLength": 500 },
+        "seatingCapacity": { "type": "number" },
+        "fuelType": { "type": "string", "enum": ["Diesel", "Petrol", "CNG", "EV"] },
+        "insuranceExpiry": { "type": "string", "maxLength": 32 },
+        "fitnessExpiry": { "type": "string", "maxLength": 32 },
+        "permitExpiry": { "type": "string", "maxLength": 32 },
+        "availabilityStatus": { "type": "string", "enum": ["Available", "On Trip", "In Maintenance"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "vehicleName", "registrationNumber", "category", "seatingCapacity", "fuelType", "availabilityStatus", "createdAt", "updatedAt"]
+    },
+    "Driver": {
+      "title": "Driver",
+      "description": "Fleet driver profile and licence metadata",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "driverName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "mobileNumber": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "whatsappNumber": { "type": "string", "maxLength": 32 },
+        "address": { "type": "string", "maxLength": 240 },
+        "drivingLicenceNumber": { "type": "string", "maxLength": 64 },
+        "licenceExpiry": { "type": "string", "maxLength": 32 },
+        "salaryOrDailyPayment": { "type": "number" },
+        "joiningDate": { "type": "string", "maxLength": 32 },
+        "availabilityStatus": { "type": "string", "enum": ["Available", "On Trip", "Off Duty"] },
+        "notes": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "driverName", "mobileNumber", "drivingLicenceNumber", "salaryOrDailyPayment", "availabilityStatus", "createdAt", "updatedAt"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Car trip booking record with route, fare, payment and status",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "bookingDate": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "travelDate": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "pickupTime": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "driverId": { "type": "string", "maxLength": 64 },
+        "vehicleId": { "type": "string", "maxLength": 64 },
+        "pickupAddress": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "dropAddress": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "multipleStops": { "type": "string", "maxLength": 240 },
+        "tripType": { "type": "string", "enum": ["Local (8hrs/80km)", "Outstation", "Airport Transfer", "Round Trip", "One Way Drop"] },
+        "totalKilometres": { "type": "number" },
+        "bookingAmount": { "type": "number" },
+        "advancePayment": { "type": "number" },
+        "remainingPayment": { "type": "number" },
+        "paymentStatus": { "type": "string", "enum": ["Pending", "Given"] },
+        "bookingStatus": { "type": "string", "enum": ["Pending", "Confirmed", "Driver Assigned", "Ongoing", "Completed", "Cancelled"] },
+        "carPhoto": { "type": "string", "maxLength": 500 },
+        "notes": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "bookingDate", "travelDate", "pickupTime", "pickupAddress", "dropAddress", "tripType", "totalKilometres", "bookingAmount", "advancePayment", "remainingPayment", "paymentStatus", "bookingStatus", "createdAt", "updatedAt"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Income and expense ledger entry",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "date": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "bookingId": { "type": "string", "maxLength": 64 },
+        "type": { "type": "string", "enum": ["Income", "Expense"] },
+        "category": { "type": "string", "maxLength": 64 },
+        "amount": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["Cash", "UPI", "Bank Transfer", "Card", "Other"] },
+        "paymentStatus": { "type": "string", "enum": ["Pending", "Given"] },
+        "notes": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "date", "type", "category", "amount", "paymentMethod", "paymentStatus", "notes", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserWorkspace" },
+      "description": "Root workspace profile document owned by userId"
+    },
+    "/users/{userId}/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/BusinessSettings" },
+      "description": "Business settings document for the user workspace"
+    },
+    "/users/{userId}/vehicles/{vehicleId}": {
+      "schema": { "$ref": "#/entities/Vehicle" },
+      "description": "Fleet cars managed in the user workspace"
+    },
+    "/users/{userId}/drivers/{driverId}": {
+      "schema": { "$ref": "#/entities/Driver" },
+      "description": "Drivers managed in the user workspace"
+    },
+    "/users/{userId}/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Trip bookings managed in the user workspace"
+    },
+    "/users/{userId}/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/Transaction" },
+      "description": "Income and expense entries in the user workspace"
+    }
+  }
+}
