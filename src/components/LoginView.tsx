@@ -6,8 +6,8 @@ import { Lock, Mail, Eye, EyeOff, ArrowRight, Monitor, Smartphone, ShieldCheck, 
 export const LoginView: React.FC = () => {
   const { login, settings, platformMode, setPlatformMode, googleAccount, connectGoogleDrive } = useApp();
 
-  const [email, setEmail] = useState('ayush897976y@gmail.com');
-  const [password, setPassword] = useState('mgtravels@2026');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [role, setRole] = useState<'Administrator' | 'Fleet Manager' | 'Dispatch Operator'>('Administrator');
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(true);

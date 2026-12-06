@@ -131,7 +131,15 @@ interface AppContextType {
   updateGoogleAccount: (newGoogle: Partial<GoogleAccount>) => void;
   markNotificationRead: (id: string) => void;
   clearAllNotifications: () => void;
+  clearAllData: () => void;
 }
+
+const DEMO_BOOKING_IDS = new Set(['BK-2026-001', 'BK-2026-002', 'BK-2026-003', 'BK-2026-004']);
+const DEMO_CUSTOMER_IDS = new Set(['CUST-101', 'CUST-102', 'CUST-103', 'CUST-104']);
+const DEMO_DRIVER_IDS = new Set(['DRV-201', 'DRV-202', 'DRV-203']);
+const DEMO_VEHICLE_IDS = new Set(['VEH-301', 'VEH-302', 'VEH-303', 'VEH-304']);
+const DEMO_TRANSACTION_IDS = new Set(['TRX-501', 'TRX-502', 'TRX-503', 'TRX-504', 'TRX-505']);
+const DEMO_NOTIF_IDS = new Set(['NOTIF-1', 'NOTIF-2', 'NOTIF-3', 'NOTIF-4']);
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
@@ -149,46 +157,68 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const [bookings, setBookings] = useState<Booking[]>(() => {
     const saved = localStorage.getItem('fleetpro_bookings');
-    return saved ? JSON.parse(saved) : initialBookings;
+    if (!saved) return initialBookings;
+    try {
+      const list = JSON.parse(saved) as Booking[];
+      return list.filter(b => !DEMO_BOOKING_IDS.has(b.id));
+    } catch {
+      return [];
+    }
   });
 
   const [customers, setCustomers] = useState<Customer[]>(() => {
     const saved = localStorage.getItem('fleetpro_customers');
-    return saved ? JSON.parse(saved) : initialCustomers;
+    if (!saved) return initialCustomers;
+    try {
+      const list = JSON.parse(saved) as Customer[];
+      return list.filter(c => !DEMO_CUSTOMER_IDS.has(c.id));
+    } catch {
+      return [];
+    }
   });
 
   const [drivers, setDrivers] = useState<Driver[]>(() => {
     const saved = localStorage.getItem('fleetpro_drivers');
-    return saved ? JSON.parse(saved) : initialDrivers;
+    if (!saved) return initialDrivers;
+    try {
+      const list = JSON.parse(saved) as Driver[];
+      return list.filter(d => !DEMO_DRIVER_IDS.has(d.id));
+    } catch {
+      return [];
+    }
   });
 
   const [vehicles, setVehicles] = useState<Vehicle[]>(() => {
     const saved = localStorage.getItem('fleetpro_vehicles');
-    if (saved) {
-      const parsed = JSON.parse(saved) as Vehicle[];
-      return parsed.map(v => {
-        if (v.vehicleImage) return v;
-        const match = initialVehicles.find(iv => iv.id === v.id);
-        const fallback =
-          v.category === 'Tempo Traveller'
-            ? '/assets/cars/tempo_traveller.jpg'
-            : v.category === 'Sedan'
-              ? '/assets/cars/honda_city.jpg'
-              : '/assets/cars/innova_crysta.jpg';
-        return { ...v, vehicleImage: match?.vehicleImage || fallback };
-      });
+    if (!saved) return initialVehicles;
+    try {
+      const list = JSON.parse(saved) as Vehicle[];
+      return list.filter(v => !DEMO_VEHICLE_IDS.has(v.id));
+    } catch {
+      return [];
     }
-    return initialVehicles;
   });
 
   const [transactions, setTransactions] = useState<Transaction[]>(() => {
     const saved = localStorage.getItem('fleetpro_transactions');
-    return saved ? JSON.parse(saved) : initialTransactions;
+    if (!saved) return initialTransactions;
+    try {
+      const list = JSON.parse(saved) as Transaction[];
+      return list.filter(t => !DEMO_TRANSACTION_IDS.has(t.id));
+    } catch {
+      return [];
+    }
   });
 
   const [notifications, setNotifications] = useState<AppNotification[]>(() => {
     const saved = localStorage.getItem('fleetpro_notifications');
-    return saved ? JSON.parse(saved) : initialNotifications;
+    if (!saved) return initialNotifications;
+    try {
+      const list = JSON.parse(saved) as AppNotification[];
+      return list.filter(n => !DEMO_NOTIF_IDS.has(n.id));
+    } catch {
+      return [];
+    }
   });
 
   const [settings, setSettings] = useState<BusinessSettings>(() => {
@@ -197,6 +227,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       const parsed = JSON.parse(saved) as BusinessSettings;
       if (parsed.businessName === 'FleetPro Travels & Cab Services India') {
         parsed.businessName = defaultSettings.businessName;
+      }
+      if (parsed.businessAddress === '104, Corporate Park, MG Road, Mumbai - 400001') {
+        parsed.businessAddress = '';
+      }
+      if (parsed.phoneNumber === '+91 98989 89898') {
+        parsed.phoneNumber = '';
+      }
+      if (parsed.gstNumber === '27AABCF1234K1Z8') {
+        parsed.gstNumber = '';
       }
       if (parsed.businessLogo === '🚗' || !parsed.businessLogo) {
         parsed.businessLogo = defaultSettings.businessLogo;
@@ -776,6 +815,21 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setNotifications([]);
   };
 
+  const clearAllData = () => {
+    setBookings([]);
+    setCustomers([]);
+    setDrivers([]);
+    setVehicles([]);
+    setTransactions([]);
+    setNotifications([]);
+    localStorage.removeItem('fleetpro_bookings');
+    localStorage.removeItem('fleetpro_customers');
+    localStorage.removeItem('fleetpro_drivers');
+    localStorage.removeItem('fleetpro_vehicles');
+    localStorage.removeItem('fleetpro_transactions');
+    localStorage.removeItem('fleetpro_notifications');
+  };
+
   const login = (user: AuthUser, remember = true) => {
     setAuthUser(user);
     setActiveTab('dashboard');
@@ -817,7 +871,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       addVehicle, updateVehicle, deleteVehicle,
       addTransaction, updateTransaction, deleteTransaction,
       updateSettings, updateGoogleAccount,
-      markNotificationRead, clearAllNotifications
+      markNotificationRead, clearAllNotifications, clearAllData
     }}>
       {children}
     </AppContext.Provider>

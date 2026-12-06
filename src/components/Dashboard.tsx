@@ -84,15 +84,22 @@ export const Dashboard: React.FC = () => {
   const pendingPayments = bookings.reduce((acc, b) => acc + b.remainingPayment, 0);
   const netProfit = totalEarnings - totalExpenses;
 
-  const monthlySeries = [
-    { label: 'Jan', income: 42000, expense: 18000 },
-    { label: 'Feb', income: 56000, expense: 22000 },
-    { label: 'Mar', income: 68000, expense: 24500 },
-    { label: 'Apr', income: 52000, expense: 21000 },
-    { label: 'May', income: 74000, expense: 28000 },
-    { label: 'Jun', income: Math.max(totalEarnings, 18000), expense: Math.max(totalExpenses, 6500) },
-  ];
-  const maxChartVal = Math.max(...monthlySeries.flatMap(m => [m.income, m.expense]), 1);
+  const monthsList = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const currentMonthIdx = new Date().getMonth();
+  const currentYear = new Date().getFullYear();
+  const monthlySeries = Array.from({ length: 6 }, (_, i) => {
+    const monthNum = (currentMonthIdx - 5 + i + 12) % 12;
+    const yearOffset = currentMonthIdx - 5 + i < 0 ? currentYear - 1 : currentYear;
+    const prefix = `${yearOffset}-${String(monthNum + 1).padStart(2, '0')}`;
+    const income = transactions
+      .filter(t => t.type === 'Income' && t.date?.startsWith(prefix))
+      .reduce((acc, t) => acc + t.amount, 0);
+    const expense = transactions
+      .filter(t => t.type === 'Expense' && t.date?.startsWith(prefix))
+      .reduce((acc, t) => acc + t.amount, 0);
+    return { label: monthsList[monthNum], income, expense };
+  });
+  const maxChartVal = Math.max(...monthlySeries.flatMap(m => [m.income, m.expense]), 1000);
 
   // Live expense breakdown for Donut Chart
   const fuelExp = transactions.filter(t => t.type === 'Expense' && t.category === 'Fuel').reduce((a, t) => a + t.amount, 0);

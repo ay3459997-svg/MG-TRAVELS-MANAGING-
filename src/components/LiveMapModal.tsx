@@ -112,11 +112,11 @@ export const LiveMapModal: React.FC = () => {
             <div>
               <div className="text-xs text-slate-500 dark:text-slate-400">Assigned Driver</div>
               <div className="font-semibold text-slate-800 dark:text-slate-100 text-sm">
-                {driver?.driverName || 'Ramesh Kumar (Default)'}
+                {driver?.driverName || 'Unassigned'}
               </div>
               <div className="text-xs text-slate-600 dark:text-slate-400 flex items-center gap-1 mt-0.5">
                 <Phone className="w-3 h-3" />
-                <span>{driver?.mobileNumber || '+91 98111 22334'}</span>
+                <span>{driver?.mobileNumber || 'Not available'}</span>
               </div>
             </div>
           </div>
